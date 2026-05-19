@@ -1,0 +1,20 @@
+name: isim-convert
+# Step 0: NDTiff → OME-Zarr conversion and config.yml generation.
+# Lightweight CPU-only environment.
+
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.10
+  - pip
+
+  - pip:
+    - iohub==0.1.0.dev5
+    - natsort==8.4.0
+    - numpy>=1.24
+    - filelock>=3.12
+    - pyyaml>=6.0
+    - tifffile>=2023.1
+    - ndtiff>=3.0        # NDTiff reader for MicroManager-format raw data

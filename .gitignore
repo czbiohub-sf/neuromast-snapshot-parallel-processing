@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Model weights and large binaries
+1_denoising/model_3D_20231206/weights_best.h5
+1_denoising/model_3D_20231206/weights_now.h5
+1_denoising/model_3D_20231206/logs/
+2_deconvolution/PSFs/*.npy
+3_segmentation/models/
+
+# Pipeline outputs
+*.zarr/
+logs/
+config.yml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

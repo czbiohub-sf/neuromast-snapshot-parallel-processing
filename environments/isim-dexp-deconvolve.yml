@@ -1,0 +1,22 @@
+# Clone of /hpc/user_apps/jacobo_group/conda_envs/dexp
+# Used for ADMM deconvolution via dexp.processing.deconvolution.admm_deconvolution
+# Key parameters: rho=0.038, gamma=0.013, derivative=2
+#
+# To create on HPC:
+#   conda create --clone /hpc/user_apps/jacobo_group/conda_envs/dexp \
+#       --prefix /hpc/projects/jacobo_group/Allyson/github/isim-parallelization/envs/isim-dexp-deconvolve
+name: isim-dexp-deconvolve
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - cupy=13.0.0
+  - numpy=1.26.3
+  - pip:
+    - dexp==2023.4.10.686
+    - iohub==0.1.0.dev5
+    - zarr==2.15.0
+    - scipy==1.11.4
+    - natsort==8.4.0
+    - pyyaml==6.0.1

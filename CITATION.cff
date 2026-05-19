@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: neuromast-snapshot-parallel-processing
+message: >-
+  If you use this software, please cite it using the metadata below.
+type: software
+authors:
+  - given-names: Allyson Quinn
+    family-names: Ryan
+    orcid: https://orcid.org/0000-0002-3673-2874
+    affiliation: Chan Zuckerberg Biohub San Francisco
+repository-code: https://github.com/czbiohub-sf/neuromast-snapshot-parallel-processing
+abstract: >-
+  Single-timepoint iSim image processing pipeline for zebrafish neuromast
+  imaging. Converts raw MicroManager NDTiff acquisitions to denoised,
+  deconvolved, and segmented OME-Zarr stores, parallelized over fields of view
+  using local ThreadPoolExecutor or SLURM job arrays on Bruno HPC.
+keywords:
+  - zebrafish
+  - neuromast
+  - iSim
+  - denoising
+  - deconvolution
+  - segmentation
+  - OME-Zarr
+  - SLURM
+license: MIT

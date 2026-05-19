@@ -1,0 +1,21 @@
+name: isim-combine
+# Shared environment for all combine (QC + HCS assembly) steps.
+# Lightweight CPU-only; separated from step environments so that iohub
+# does not conflict with ultrack's ome-zarr>=0.9.0 requirement.
+
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.10
+  - pip
+
+  - pip:
+    - iohub==0.1.0.dev5
+    - zarr==2.15.0
+    - numcodecs==0.13.1
+    - natsort==8.4.0
+    - numpy>=1.24
+    - filelock>=3.12
+    - pyyaml>=6.0

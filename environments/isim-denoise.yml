@@ -1,0 +1,33 @@
+name: isim-denoise
+# Step 1: N2V denoising — one (fov, timepoint) Z-stack per worker.
+#
+# Uses tensorflow-cpu to avoid cuDNN SM 12.0a (Blackwell) compatibility issues
+# with TF 2.21 on the RTX 5090.  N2V prediction on a single 73×1024×1024 float32
+# volume is not VRAM-bound, so CPU inference is practical.
+#
+# When a TF version with native Blackwell support ships on PyPI, replace
+# tensorflow-cpu with:
+#   - tensorflow[and-cuda]>=2.22    # or whichever first ships SM 12.0a kernels
+# and add the activation script at:
+#   $CONDA_PREFIX/etc/conda/activate.d/cuda_libs.sh
+# (see isim-deconvolve for the template).
+
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.10
+  - pip
+
+  - pip:
+    - tensorflow-cpu==2.21.0
+    - n2v==0.3.3
+    - csbdeep==0.7.4
+    - iohub==0.1.0.dev5
+    - zarr==2.15.0
+    - numcodecs==0.13.1
+    - natsort==8.4.0
+    - numpy>=1.24
+    - filelock>=3.12
+    - pyyaml>=6.0
