@@ -25,7 +25,7 @@ fi
 
 SCRIPT_DIR="${ISIM_SCRIPT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 
-[[ -n "$SLURM_JOB_ID" ]] && module load anaconda
-conda run -n isim-convert python -u "$SCRIPT_DIR/convert_and_config.py" \
+[[ -n "$SLURM_JOB_ID" ]] && module load anaconda/latest
+conda run -n isim-denoise python -u "$SCRIPT_DIR/convert_and_config.py" \
     --source_dir  "$SOURCE_DIR" \
     --working_dir "$WORKING_DIR"

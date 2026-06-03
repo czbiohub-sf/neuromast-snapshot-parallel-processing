@@ -109,30 +109,28 @@ def assemble_hcs(
     print(f"  Assembling → {output_hcs_path}")
     print(f"  shape={output_shape}  dtype={dtype}  chunks={chunk_size}")
 
-    out_store = open_ome_zarr(
+    with open_ome_zarr(
         output_hcs_path, layout="hcs", mode="w", channel_names=channel_names
-    )
+    ) as out_store:
+        for fov_idx, (fov_zarr_path, hcs_path) in enumerate(
+            zip(fov_zarr_paths, hcs_position_paths)
+        ):
+            parts   = Path(hcs_path).parts[-3:]
+            pos     = out_store.create_position(*[str(p) for p in parts])
+            out_arr = pos.create_zeros(
+                name="0",
+                shape=output_shape,
+                chunks=chunk_size,
+                dtype=dtype,
+                transform=[transform],
+            )
+            print(f"  FOV {fov_idx}: {fov_zarr_path.name} → {'/'.join(parts)} ...",
+                  flush=True)
+            with open_ome_zarr(str(fov_zarr_path / "0/0/0"), mode="r") as src_pos:
+                for t in range(tmax):
+                    out_arr[t] = src_pos.data[t]
+            print(f"    done.")
 
-    for fov_idx, (fov_zarr_path, hcs_path) in enumerate(
-        zip(fov_zarr_paths, hcs_position_paths)
-    ):
-        parts   = Path(hcs_path).parts[-3:]
-        pos     = out_store.create_position(*[str(p) for p in parts])
-        out_arr = pos.create_zeros(
-            name="0",
-            shape=output_shape,
-            chunks=chunk_size,
-            dtype=dtype,
-            transform=[transform],
-        )
-        print(f"  FOV {fov_idx}: {fov_zarr_path.name} → {'/'.join(parts)} ...",
-              flush=True)
-        with open_ome_zarr(str(fov_zarr_path / "0/0/0"), mode="r") as src_pos:
-            for t in range(tmax):
-                out_arr[t] = src_pos.data[t]
-        print(f"    done.")
-
-    out_store.close()
     print(f"  Assembly complete.")
 
 
@@ -147,6 +145,7 @@ def run_combine(
     cleanup: bool = True,
     fov_glob: str = "fov*.zarr",
     min_nonzero: float = QC_MIN_NONZERO,
+    force: bool = False,
 ) -> None:
     """Full combine workflow: QC all per-FOV zarrs, assemble HCS zarr, clean up.
 
@@ -168,7 +167,7 @@ def run_combine(
         print(f"ERROR: found {len(fov_zarrs)} FOV zarrs, expected {n_expected}")
         sys.exit(1)
 
-    hcs_positions = natsorted(glob(str(working_dir / hcs_ref_glob)))
+    hcs_positions = natsorted([p for p in glob(str(working_dir / hcs_ref_glob)) if Path(p).is_dir()])
     if len(hcs_positions) != n_expected:
         print(f"ERROR: HCS ref glob matched {len(hcs_positions)}, expected {n_expected}")
         sys.exit(1)
@@ -184,10 +183,15 @@ def run_combine(
             failures.append((fov_idx, msg))
 
     if failures:
-        print(f"\nERROR: {len(failures)} FOV(s) failed QC — aborting assembly.")
-        for fov_idx, msg in failures:
-            print(f"  FOV {fov_idx}: {msg}")
-        sys.exit(1)
+        if force:
+            print(f"\nWARNING: {len(failures)} FOV(s) failed QC — proceeding anyway (--force).")
+            for fov_idx, msg in failures:
+                print(f"  FOV {fov_idx}: {msg}")
+        else:
+            print(f"\nERROR: {len(failures)} FOV(s) failed QC — aborting assembly.")
+            for fov_idx, msg in failures:
+                print(f"  FOV {fov_idx}: {msg}")
+            sys.exit(1)
 
     # ── Assemble ─────────────────────────────────────────────────────────────
     print("\nAll FOVs passed QC. Assembling HCS zarr ...")

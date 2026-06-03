@@ -3,8 +3,8 @@
 #SBATCH --partition=cpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=32G
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=64G
 #SBATCH --time=2:00:00
 #SBATCH --output=logs/denoise_%A_%a.out
 #SBATCH --error=logs/denoise_%A_%a.err
@@ -25,7 +25,8 @@ TIMEPOINT=0
 
 SCRIPT_DIR="${ISIM_SCRIPT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 
-[[ -n "$SLURM_JOB_ID" ]] && module load anaconda
+[[ -n "$SLURM_JOB_ID" ]] && module load anaconda/latest
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-16}"
 conda run -n isim-denoise python -u "$SCRIPT_DIR/denoise.py" \
     --working_dir "$WORKING_DIR" \
     --fov         "$FOV" \

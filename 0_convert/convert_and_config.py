@@ -11,6 +11,7 @@ metadata and default processing parameters.
 """
 
 import argparse
+import os
 import subprocess
 import sys
 from glob import glob
@@ -37,9 +38,15 @@ def run_iohub_convert(source_dir: Path, output_zarr: Path) -> None:
         print(f"raw.zarr already exists at {output_zarr}, skipping conversion.")
         return
     print(f"Running iohub convert: {source_dir} -> {output_zarr}")
+    env = os.environ.copy()
+    # Prevent Dask from rechunking across Z boundaries when writing Zarr.
+    # Default chunk-size (~128 MB) causes Z to be split with a non-divisible
+    # chunk size, which risks data loss. 1 GB safely covers any iSim stack.
+    env.setdefault("DASK_ARRAY__CHUNK_SIZE", str(1024 ** 3))
     subprocess.run(
         ["iohub", "convert", "--input", str(source_dir), "--output", str(output_zarr)],
         check=True,
+        env=env,
     )
 
 

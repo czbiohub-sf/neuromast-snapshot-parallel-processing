@@ -60,4 +60,4 @@ def get_input_paths(zarr_store: Path) -> list:
     """Return natsorted list of HCS position paths (row/col/field) from a zarr store."""
     from glob import glob
     from natsort import natsorted
-    return natsorted(glob(str(zarr_store / "*/*/*")))
+    return natsorted([p for p in glob(str(zarr_store / "*/*/*")) if Path(p).is_dir()])

@@ -22,8 +22,8 @@ if [[ -z "$WORKING_DIR" || -z "$PIPELINE_DIR" ]]; then
     exit 1
 fi
 
-[[ -n "$SLURM_JOB_ID" ]] && module load anaconda
-conda run -n isim-combine python -u "$PIPELINE_DIR/run_pipeline.py" \
+[[ -n "$SLURM_JOB_ID" ]] && module load anaconda/latest
+conda run -n isim-pipeline python -u "$PIPELINE_DIR/run_pipeline.py" \
     --working_dir "$WORKING_DIR" \
     --start_step  "$START_STEP" \
     --end_step    "$END_STEP" \

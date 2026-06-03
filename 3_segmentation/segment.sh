@@ -24,8 +24,8 @@ TIMEPOINT=0
 
 SCRIPT_DIR="${ISIM_SCRIPT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 
-[[ -n "$SLURM_JOB_ID" ]] && module load anaconda
-conda run -n isim-segment python -u "$SCRIPT_DIR/segment.py" \
+[[ -n "$SLURM_JOB_ID" ]] && module load anaconda/latest
+conda run -n isim-pipeline python -u "$SCRIPT_DIR/segment.py" \
     --working_dir "$WORKING_DIR" \
     --fov         "$FOV" \
     --timepoint   "$TIMEPOINT"

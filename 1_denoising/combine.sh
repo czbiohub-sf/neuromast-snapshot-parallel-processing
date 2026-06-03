@@ -15,5 +15,5 @@
 WORKING_DIR="$1"
 if [[ -z "$WORKING_DIR" ]]; then echo "Usage: $0 <working_dir>"; exit 1; fi
 SCRIPT_DIR="${ISIM_SCRIPT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
-[[ -n "$SLURM_JOB_ID" ]] && module load anaconda
-conda run -n isim-combine python -u "$SCRIPT_DIR/combine.py" --working_dir "$WORKING_DIR"
+[[ -n "$SLURM_JOB_ID" ]] && module load anaconda/latest
+conda run -n isim-pipeline python -u "$SCRIPT_DIR/combine.py" --working_dir "$WORKING_DIR"

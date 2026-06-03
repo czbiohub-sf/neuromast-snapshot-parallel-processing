@@ -32,7 +32,7 @@ import yaml
 
 PIPELINE_DIR = Path(__file__).resolve().parent
 
-COMBINE_ENV = "isim-combine"
+COMBINE_ENV = "isim-pipeline"
 
 # Per-FOV zarr glob pattern to clean for each step (relative to working_dir)
 STEP_FOV_GLOB = {
@@ -45,16 +45,16 @@ STEP_FOV_GLOB = {
 STEPS = {
     0: ("0_convert/convert_and_config.py", "0_convert/convert.sh",
         None, None,
-        "isim-convert"),
+        "isim-denoise"),
     1: ("1_denoising/denoise.py",           "1_denoising/denoise.sh",
         "1_denoising/combine.py",           "1_denoising/combine.sh",
         "isim-denoise"),
     2: ("2_deconvolution/dexp_deconvolve.py", "2_deconvolution/dexp_deconvolve.sh",
         "2_deconvolution/combine.py",         "2_deconvolution/combine.sh",
-        "isim-dexp-deconvolve"),
+        "isim-pipeline"),
     3: ("3_segmentation/segment.py",        "3_segmentation/segment.sh",
         "3_segmentation/combine.py",         "3_segmentation/combine.sh",
-        "isim-segment"),
+        "isim-pipeline"),
 }
 
 STEP_NAMES = {
