@@ -88,13 +88,15 @@ def main():
 
     masks, _, _ = model.eval(
         combined,
-        diameter          = scfg["diameter"],
-        channels          = cp_channels,
+        diameter           = scfg["diameter"],
+        channels           = cp_channels,
+        channel_axis       = 0,
+        z_axis             = 1,
         cellprob_threshold = scfg["cellprob_threshold"],
-        flow_threshold    = scfg["flow_threshold"],
-        invert            = False,
-        do_3D             = True,
-        anisotropy        = scfg["anisotropy"],
+        flow_threshold     = scfg["flow_threshold"],
+        invert             = False,
+        do_3D              = True,
+        anisotropy         = scfg["anisotropy"],
     )
 
     out_arr[t, 0] = np.array(masks, dtype=np.uint16)

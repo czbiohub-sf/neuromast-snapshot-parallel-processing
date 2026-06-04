@@ -1,0 +1,25 @@
+name: isim-cellpose4-sam
+# Step 3: Cellpose 4 + SAM2 membrane segmentation — one (fov, timepoint) Z-stack per worker.
+# Upgraded from isim-segment (Cellpose 3) to support CP4 SAM model checkpoints.
+# Python 3.12, iohub 0.3.5 (zarr v3), Cellpose 4 with SAM2 extras.
+
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.12
+  - pip
+
+  - pip:
+    - cellpose[all]>=4.0
+    - torch>=2.3
+    - nvidia-cuda-runtime-cu12
+    - nvidia-cublas-cu12
+    - nvidia-cudnn-cu12
+    - iohub==0.3.5
+    - scikit-image>=0.21
+    - natsort>=8.4
+    - numpy>=1.24
+    - filelock>=3.12
+    - pyyaml>=6.0
